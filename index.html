@@ -389,6 +389,168 @@
       color: var(--text);
     }
 
+    /* Enhanced Proof Non-MCQ Camp */
+    .rubric-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 820px) {
+      .rubric-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .rubric-card {
+      border-radius: 12px;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 0.85rem;
+    }
+    .rubric-card.r3 { border-color: #10b981; background: #ecfdf5; }
+    .rubric-card.r2 { border-color: #3b82f6; background: #eff6ff; }
+    .rubric-card.r1 { border-color: #f59e0b; background: #fffbeb; }
+    .rubric-card.r0 { border-color: #ef4444; background: #fef2f2; }
+    .rubric-score {
+      font-weight: 900;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .proof-nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .proof-pill {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .proof-pill:hover { border-color: var(--proof); background: var(--proof-soft); }
+    .proof-pill.active {
+      background: var(--proof);
+      color: #fff;
+      border-color: var(--proof);
+      box-shadow: 0 3px 10px rgba(124, 58, 237, 0.25);
+    }
+    .proof-pill.done::after {
+      content: " ✓";
+      color: #10b981;
+      font-weight: 900;
+    }
+    .proof-pill.active.done::after { color: #a7f3d0; }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 11px;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: #fff;
+      color: var(--proof);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .sym-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .sym-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sym-btn:hover { background: #e2e8f0; }
+
+    .proof-textarea {
+      width: 100%;
+      min-height: 170px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      resize: vertical;
+      color: var(--text);
+    }
+    .proof-textarea:focus {
+      outline: none;
+      border-color: var(--proof);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
+    }
+
+    .self-eval-box {
+      margin-top: 14px;
+      background: #f8fafc;
+      border: 1.5px solid #c4b5fd;
+      border-radius: 12px;
+      padding: 15px 16px;
+      display: none;
+    }
+    .self-eval-box.show { display: block; }
+
+    .model-answer {
+      background: #fff;
+      border-left: 4px solid #10b981;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 14px;
+      margin: 10px 0 14px;
+      font-size: 0.92rem;
+      line-height: 1.75;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: #fff;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .check-item input { margin-top: 4px; transform: scale(1.15); }
+
+    .cap-grade-banner {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+
     /* Comparison Table */
     .table-wrap {
       overflow-x: auto;
@@ -617,145 +779,137 @@
         <p>動手拖曳看圖形變化 → 秒懂必考公式 → 帶你一步步刷會考經典題</p>
       </div>
       <div class="score-pill">
-        <span>🎯 已答對：<strong id="hdr-correct">0</strong> / 15</span>
-        <span>🔥 錯題本：<strong id="hdr-wrong">0</strong></span>
+        <span>✍️ 證明非選：<strong id="hdr-proof-done">0</strong> / 6</span>
+        <span>🎯 選擇題：<strong id="hdr-correct">0</strong> / 15</span>
+        <span>🔥 錯題：<strong id="hdr-wrong">0</strong></span>
       </div>
     </div>
     <nav class="nav-tabs" role="tablist">
-      <button class="nav-btn active" data-tab="tab-proof">1. 幾何推理</button>
+      <button class="nav-btn active" data-tab="tab-proof">1. 證明非選特訓（6題）</button>
       <button class="nav-btn" data-tab="tab-circum">2. 外心 O（互動實驗）</button>
       <button class="nav-btn" data-tab="tab-in">3. 內心 I（互動實驗）</button>
       <button class="nav-btn" data-tab="tab-cent">4. 重心 G（互動實驗）</button>
       <button class="nav-btn" data-tab="tab-compare">5. 三心大亂鬥＆總表</button>
-      <button class="nav-btn" data-tab="tab-quiz">6. 互動題庫實戰（15題）</button>
+      <button class="nav-btn" data-tab="tab-quiz">6. 選擇題實戰（15題）</button>
     </nav>
   </div>
 </header>
 
 <main>
-  <!-- ==================== TAB 1: 幾何推理 ==================== -->
+  <!-- ==================== TAB 1: 證明非選特訓 ==================== -->
   <section id="tab-proof" class="tab-panel active">
     <div class="card">
-      <h2 class="card-title"><span class="badge badge-proof">3-1 觀念核心</span> 幾何推理怎麼寫才不會被扣分？</h2>
-      <p>幾何證明就像是「數學界的偵探辦案」：不能只說「看起來一樣長」，每一句話都要拿出<strong>證據（已知條件、全等性質、幾何定理）</strong>！</p>
-      <div class="grid-3">
-        <div class="mini-card">
-          <h4>① 抓出「已知」與「求證」</h4>
-          <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">
-            先在圖上標記等邊（畫單槓/雙槓）、等角（畫弧線）、直角（畫小方格），把題目文字轉成圖形語言。
-          </p>
+      <h2 class="card-title"><span class="badge badge-proof">會考非選攻略</span> 幾何＆代數證明怎麼寫才拿滿分 3 分？</h2>
+      <p style="margin-top:0;">會考數學非選擇題每題滿分 <strong>3 分</strong>，閱卷老師看的是「<strong>推理步驟有沒有斷層、理由有沒有交代清楚</strong>」：</p>
+      <div class="rubric-grid">
+        <div class="rubric-card r3">
+          <div class="rubric-score" style="color:#065f46;">🏆 3 分（滿分）</div>
+          策略正確、完整寫出條件與理由（全等性質／設整數），推論嚴謹無漏洞。
         </div>
-        <div class="mini-card">
-          <h4>② 找「全等三角形」當橋樑</h4>
-          <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">
-            五大合法武器：<strong>SSS、SAS、ASA、AAS、RHS</strong>。<br>
-            ⚠️ 絕對禁止：<strong>SSA、AAA</strong> 不能證明全等！
-          </p>
+        <div class="rubric-card r2">
+          <div class="rubric-score" style="color:#1e40af;">👍 2 分（小扣分）</div>
+          方向正確但漏掉關鍵理由（例如忘寫「共用邊」、忘寫「k 為整數」或跳步驟）。
         </div>
-        <div class="mini-card">
-          <h4>③ 寫出「對應邊／對應角相等」</h4>
-          <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">
-            一旦證明兩個三角形全等，剩下的對應邊與對應角就自然相等，任務完成！
-          </p>
+        <div class="rubric-card r1">
+          <div class="rubric-score" style="color:#b45309;">📝 1 分（部分分）</div>
+          只列出零散條件或算對部分角度／邊長，尚未串起完整證明。
+        </div>
+        <div class="rubric-card r0">
+          <div class="rubric-score" style="color:#b91c1c;">❌ 0 分（地雷區）</div>
+          只寫「相等／成立」無過程，或<strong>代數字舉例</strong>（如代 a=3）當證明、用 SSA/AAA！
         </div>
       </div>
 
-      <div class="formula-box proof" style="margin-top:18px;">
-        <strong>💡 順便記一下！代數推理（會考非選題常客）：</strong>
-        <ul class="key-list" style="margin-bottom:0;">
-          <li><strong>偶數</strong>可設為 <code>2k</code>，<strong>奇數</strong>可設為 <code>2k + 1</code>（其中 <code>k</code> 為整數）。</li>
-          <li>例如證明「奇數的平方還是奇數」：<code>(2k + 1)² = 4k² + 4k + 1 = 2(2k² + 2k) + 1</code>，因為 <code>2k² + 2k</code> 是整數，所以結果一定是奇數！</li>
-        </ul>
+      <div class="grid-3" style="margin-top:14px;">
+        <div class="mini-card">
+          <h4>① 幾何證明三步模板</h4>
+          <p style="margin:0; font-size:0.88rem; color:var(--text-muted);">
+            <strong>「在 △___ 與 △___ 中」</strong> → 列出 3 個條件（記得標理由：已知、共用邊、垂直、角平分線） → <strong>「故全等（SSS/SAS/ASA/AAS/RHS）」</strong> → 對應邊/角相等！
+          </p>
+        </div>
+        <div class="mini-card">
+          <h4>② 三心證明切入點</h4>
+          <p style="margin:0; font-size:0.88rem; color:var(--text-muted);">
+            看到<strong>外心</strong>想「中垂線、OA=OB=OC」；看到<strong>內心</strong>想「角平分線設 x、y、到三邊垂直等距」；看到<strong>重心</strong>想「中線平分底邊」。
+          </p>
+        </div>
+        <div class="mini-card">
+          <h4>③ 代數推理必寫句子</h4>
+          <p style="margin:0; font-size:0.88rem; color:var(--text-muted);">
+            偶數設 <code>2k</code>、奇數設 <code>2k+1</code>，<strong>一定要寫「其中 k 為整數」</strong>！最後提出公因數（如 <code>2(...) + 1</code>）再說明括號內也是整數。
+          </p>
+        </div>
       </div>
     </div>
 
     <div class="card">
-      <h2 class="card-title"><span class="badge badge-proof">動手暖身</span> 互動證明填空：等腰三角形兩底角相等</h2>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+        <h2 class="card-title" style="margin:0;"><span class="badge badge-proof">非選特訓營</span> 6 題段考＆會考必考證明題</h2>
+        <span style="font-size:0.88rem; color:var(--text-muted); font-weight:600;">先練「步驟填空」抓架構，再切「手寫＋3分自評」練表達！</span>
+      </div>
+
+      <div class="proof-nav-pills" id="proof-nav-pills"></div>
+
       <div class="grid-2">
         <div>
-          <p style="margin-top:0;">
-            <strong>題目：</strong>已知在 △ABC 中，<span class="seg">AB</span> = <span class="seg">AC</span>，作 ∠A 的角平分線交 <span class="seg">BC</span> 於 D 點。<br>
-            <strong>求證：</strong>∠B = ∠C。
-          </p>
-          <p style="font-size:0.9rem; color:var(--text-muted);">請為下面每一個推理步驟，選出正確的「理由」：</p>
+          <div id="proof-meta" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;"></div>
+          <div id="proof-problem-box" style="background:#faf5ff; border:1px solid #e9d5ff; border-radius:12px; padding:13px 15px; margin-bottom:14px; font-size:0.96rem;"></div>
 
-          <div class="proof-step-list" id="proof-builder">
-            <div class="proof-step" data-ans="given">
-              <span><strong>步驟 1：</strong>在 △ABD 與 △ACD 中，<span class="seg">AB</span> = <span class="seg">AC</span></span>
-              <select class="proof-select">
-                <option value="">-- 選理由 --</option>
-                <option value="given">已知條件</option>
-                <option value="common">共用邊</option>
-                <option value="bisector">角平分線定義</option>
-                <option value="sas">SAS 全等性質</option>
-              </select>
+          <div class="mode-switch">
+            <button class="mode-btn active" id="mode-btn-fill" onclick="setProofMode('fill')">🧩 模式一：步驟理由填空</button>
+            <button class="mode-btn" id="mode-btn-write" onclick="setProofMode('write')">✍️ 模式二：模擬手寫＋3分自評</button>
+          </div>
+
+          <!-- Mode 1: Guided Fill-in -->
+          <div id="proof-mode-fill">
+            <p style="font-size:0.88rem; color:var(--text-muted); margin:0 0 8px;">請為每一個推論步驟選出最嚴謹的「數學理由」：</p>
+            <div class="proof-step-list" id="proof-builder"></div>
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+              <button class="btn btn-proof" id="btn-check-proof">檢查這題證明</button>
+              <button class="btn btn-soft" id="btn-proof-hint">💡 看解題切入提示</button>
+              <button class="btn" id="btn-reset-proof">重設這題</button>
             </div>
-            <div class="proof-step" data-ans="bisector">
-              <span><strong>步驟 2：</strong>∠BAD = ∠CAD</span>
-              <select class="proof-select">
-                <option value="">-- 選理由 --</option>
-                <option value="given">已知條件</option>
-                <option value="common">共用邊</option>
-                <option value="bisector">角平分線定義</option>
-                <option value="aas">AAS 全等性質</option>
-              </select>
+            <div id="proof-hint-box" class="hint-box"></div>
+            <div id="proof-feedback" style="margin-top:10px; font-weight:700; font-size:0.95rem;"></div>
+          </div>
+
+          <!-- Mode 2: Freehand Writing + CAP 3-Point Rubric Self-Eval -->
+          <div id="proof-mode-write" style="display:none;">
+            <p style="font-size:0.88rem; color:var(--text-muted); margin:0 0 8px;">想像現在正在寫會考非選答案卷！可點下方符號快速插入：</p>
+            <div class="sym-toolbar" id="sym-toolbar">
+              <button type="button" class="sym-btn" data-sym="△">△</button>
+              <button type="button" class="sym-btn" data-sym="∠">∠</button>
+              <button type="button" class="sym-btn" data-sym="≅">≅</button>
+              <button type="button" class="sym-btn" data-sym="⊥">⊥</button>
+              <button type="button" class="sym-btn" data-sym="°">°</button>
+              <button type="button" class="sym-btn" data-sym="∵ ">∵</button>
+              <button type="button" class="sym-btn" data-sym="∴ ">∴</button>
+              <button type="button" class="sym-btn" data-sym="²">²</button>
+              <button type="button" class="sym-btn" data-sym="½">½</button>
             </div>
-            <div class="proof-step" data-ans="common">
-              <span><strong>步驟 3：</strong><span class="seg">AD</span> = <span class="seg">AD</span></span>
-              <select class="proof-select">
-                <option value="">-- 選理由 --</option>
-                <option value="given">已知條件</option>
-                <option value="common">共用邊</option>
-                <option value="bisector">角平分線定義</option>
-                <option value="sss">SSS 全等性質</option>
-              </select>
+            <textarea id="proof-textarea" class="proof-textarea" placeholder="試著自己寫出完整證明過程...&#10;例如：&#10;證明：&#10;在 △... 與 △... 中，&#10;∵ ..."></textarea>
+            <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
+              <button class="btn btn-proof" id="btn-open-eval">✅ 我寫完了，對照滿分範本＆評分</button>
+              <button class="btn" id="btn-clear-write">清空內容</button>
             </div>
-            <div class="proof-step" data-ans="sas">
-              <span><strong>步驟 4：</strong>因此 △ABD ≅ △ACD</span>
-              <select class="proof-select">
-                <option value="">-- 選理由 --</option>
-                <option value="sss">SSS 全等性質</option>
-                <option value="sas">SAS 全等性質</option>
-                <option value="asa">ASA 全等性質</option>
-                <option value="ssa">SSA 全等性質</option>
-              </select>
-            </div>
-            <div class="proof-step" data-ans="corr">
-              <span><strong>步驟 5：</strong>故 ∠B = ∠C</span>
-              <select class="proof-select">
-                <option value="">-- 選理由 --</option>
-                <option value="corr">全等三角形對應角相等</option>
-                <option value="bisector">角平分線定義</option>
-                <option value="given">已知條件</option>
-              </select>
+
+            <div class="self-eval-box" id="self-eval-box">
+              <div style="font-weight:800; color:#5b21b6;">📘 會考滿分 3 分標準範本：</div>
+              <div class="model-answer" id="model-answer-content"></div>
+              <div style="font-weight:800; color:#0f172a; margin-bottom:8px;">☑️ 閱卷得分點自評（勾選你剛剛有寫到的項目）：</div>
+              <div id="self-eval-checks"></div>
+              <div class="cap-grade-banner" id="cap-grade-banner">請勾選上方你寫到的得分點，系統會換算預估會考分數（0～3 分）！</div>
             </div>
           </div>
 
-          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-            <button class="btn btn-proof" id="btn-check-proof">檢查我的證明</button>
-            <button class="btn" id="btn-reset-proof">重設</button>
-            <span id="proof-feedback" style="font-weight:700; font-size:0.95rem;"></span>
+          <div class="quiz-footer" style="margin-top:16px;">
+            <button class="btn" id="btn-proof-prev">← 上一題非選</button>
+            <span id="proof-progress-text" style="font-size:0.88rem; color:var(--text-muted); font-weight:700;"></span>
+            <button class="btn btn-proof" id="btn-proof-next">下一題非選 →</button>
           </div>
         </div>
 
-        <div class="quiz-diagram" style="flex-direction:column;">
-          <svg viewBox="0 0 280 230" width="260" height="215">
-            <polygon points="140,25 45,195 235,195" fill="#faf5ff" stroke="#7c3aed" stroke-width="2.5"/>
-            <line x1="140" y1="25" x2="140" y2="195" stroke="#ea580c" stroke-width="2" stroke-dasharray="6,4"/>
-            <!-- Equal side ticks -->
-            <line x1="86" y1="106" x2="98" y2="112" stroke="#7c3aed" stroke-width="2.5"/>
-            <line x1="194" y1="106" x2="182" y2="112" stroke="#7c3aed" stroke-width="2.5"/>
-            <!-- Angle arcs at A -->
-            <path d="M126,50 A28,28 0 0,0 140,53" fill="none" stroke="#ea580c" stroke-width="2"/>
-            <path d="M140,53 A28,28 0 0,0 154,50" fill="none" stroke="#ea580c" stroke-width="2"/>
-            <!-- Labels -->
-            <text x="140" y="18" text-anchor="middle" font-weight="800" fill="#1e293b">A</text>
-            <text x="32" y="205" text-anchor="middle" font-weight="800" fill="#1e293b">B</text>
-            <text x="248" y="205" text-anchor="middle" font-weight="800" fill="#1e293b">C</text>
-            <text x="140" y="213" text-anchor="middle" font-weight="800" fill="#ea580c">D</text>
-          </svg>
-          <small style="color:var(--text-muted); margin-top:6px;">提示：兩邊 (<span class="seg">AB</span>, <span class="seg">AD</span>) 夾著中間的角 ∠BAD！</small>
-        </div>
+        <div class="quiz-diagram" style="flex-direction:column;" id="proof-diagram-box"></div>
       </div>
     </div>
   </section>
@@ -1068,8 +1222,440 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
 });
 
 /* =========================================================
-   2. PROOF BUILDER (TAB 1)
+   2. PROOF NON-MCQ TRAINER (6 CAP-STYLE PROOF PROBLEMS)
    ========================================================= */
+const PROOFS = [
+  {
+    id: 1,
+    shortTitle: '1. 等腰兩底角',
+    tag: '基礎幾何・SAS 全等',
+    badgeClass: 'badge-proof',
+    given: '在 △ABC 中，AB = AC，作 ∠A 的角平分線交 BC 於 D 點。',
+    prove: '∠B = ∠C。',
+    hint: '觀察輔助線 AD 把 △ABC 分成左右兩個三角形（△ABD 與 △ACD），找「兩邊夾一角」！',
+    steps: [
+      { text: '在 △ABD 與 △ACD 中，AB = AC', ans: 'given', opts: [['given','已知條件'], ['common','共用邊'], ['bisector','角平分線定義'], ['sas','SAS 全等性質']] },
+      { text: '∠BAD = ∠CAD', ans: 'bisector', opts: [['given','已知條件'], ['common','共用邊'], ['bisector','角平分線定義'], ['aas','AAS 全等性質']] },
+      { text: 'AD = AD', ans: 'common', opts: [['given','已知條件'], ['common','共用邊'], ['bisector','角平分線定義'], ['sss','SSS 全等性質']] },
+      { text: '因此 △ABD ≅ △ACD', ans: 'sas', opts: [['sss','SSS 全等性質'], ['sas','SAS 全等性質'], ['asa','ASA 全等性質'], ['ssa','SSA 全等性質']] },
+      { text: '故 ∠B = ∠C', ans: 'corr', opts: [['corr','全等三角形對應角相等'], ['bisector','角平分線定義'], ['given','已知條件']] }
+    ],
+    modelAnswer: `<strong>證明：</strong><br>
+      在 △ABD 與 △ACD 中，<br>
+      ∵ AB = AC（已知）<br>
+      　∠BAD = ∠CAD（AD 為 ∠A 的角平分線）<br>
+      　AD = AD（共用邊）<br>
+      ∴ △ABD ≅ △ACD（SAS 全等性質）<br>
+      故 ∠B = ∠C（全等三角形對應角相等）。`,
+    rubric: [
+      '明確指出比較的兩個三角形：△ABD 與 △ACD',
+      '完整列出 3 個條件（AB=AC、∠BAD=∠CAD、AD=AD 共用邊）並寫理由',
+      '正確寫出「SAS 全等性質」（不可寫成 SSA 或漏寫）',
+      '最後寫出「對應角相等」，推得 ∠B = ∠C'
+    ],
+    caption: '提示：兩邊 (AB, AD) 夾著中間的角 ∠BAD！',
+    svg: `<svg viewBox="0 0 280 230" width="255" height="210">
+      <polygon points="140,25 45,195 235,195" fill="#faf5ff" stroke="#7c3aed" stroke-width="2.5"/>
+      <line x1="140" y1="25" x2="140" y2="195" stroke="#ea580c" stroke-width="2" stroke-dasharray="6,4"/>
+      <line x1="86" y1="106" x2="98" y2="112" stroke="#7c3aed" stroke-width="2.5"/>
+      <line x1="194" y1="106" x2="182" y2="112" stroke="#7c3aed" stroke-width="2.5"/>
+      <path d="M126,50 A28,28 0 0,0 140,53" fill="none" stroke="#ea580c" stroke-width="2"/>
+      <path d="M140,53 A28,28 0 0,0 154,50" fill="none" stroke="#ea580c" stroke-width="2"/>
+      <text x="140" y="18" text-anchor="middle" font-weight="800" fill="#1e293b">A</text>
+      <text x="32" y="205" text-anchor="middle" font-weight="800" fill="#1e293b">B</text>
+      <text x="248" y="205" text-anchor="middle" font-weight="800" fill="#1e293b">C</text>
+      <text x="140" y="213" text-anchor="middle" font-weight="800" fill="#ea580c">D</text>
+    </svg>`
+  },
+  {
+    id: 2,
+    shortTitle: '2. 中垂線性質',
+    tag: '外心基礎・中垂線證明',
+    badgeClass: 'badge-circum',
+    given: '直線 L 為 AB 的中垂線，交 AB 於 M 點，P 為直線 L 上任意一點（連接 PA、PB）。',
+    prove: 'PA = PB。',
+    hint: '「中垂線」藏了兩個免費條件：① 垂直（90°）、② 平分（AM = BM），再加上共用邊 PM 就湊齊 SAS！',
+    steps: [
+      { text: '在 △PMA 與 △PMB 中，AM = BM', ans: 'mid', opts: [['mid','中垂線平分線段 AB'], ['common','共用邊'], ['perp','中垂線垂直線段'], ['sas','SAS 全等性質']] },
+      { text: '∠PMA = ∠PMB = 90°', ans: 'perp', opts: [['mid','中垂線平分線段'], ['perp','中垂線垂直線段 AB'], ['common','共用邊'], ['rhs','RHS 全等性質']] },
+      { text: 'PM = PM', ans: 'common', opts: [['given','已知條件'], ['common','共用邊'], ['perp','垂直定義'], ['sss','SSS 全等性質']] },
+      { text: '因此 △PMA ≅ △PMB', ans: 'sas', opts: [['sss','SSS 全等性質'], ['sas','SAS 全等性質'], ['rhs','RHS 全等性質'], ['asa','ASA 全等性質']] },
+      { text: '故 PA = PB', ans: 'corr', opts: [['corr','全等三角形對應邊相等'], ['mid','中點定義'], ['given','已知條件']] }
+    ],
+    modelAnswer: `<strong>證明：</strong><br>
+      在 △PMA 與 △PMB 中，<br>
+      ∵ L 為 AB 之中垂線，故 AM = BM，且 ∠PMA = ∠PMB = 90°<br>
+      　又 PM = PM（共用邊）<br>
+      ∴ △PMA ≅ △PMB（SAS 全等性質）<br>
+      故 PA = PB（全等三角形對應邊相等）。`,
+    rubric: [
+      '正確拆出中垂線的兩個條件：AM = BM 與 ∠PMA = ∠PMB = 90°',
+      '寫出 PM = PM（共用邊）',
+      '寫出 △PMA ≅ △PMB（SAS 全等性質，⚠️不可寫 RHS，因為 PA=PB 是要證的！）',
+      '由對應邊相等得出 PA = PB'
+    ],
+    caption: '外心到三頂點等距，就是靠這個「中垂線性質」證出來的！',
+    svg: `<svg viewBox="0 0 280 230" width="255" height="210">
+      <line x1="140" y1="15" x2="140" y2="215" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4"/>
+      <polygon points="140,48 45,175 235,175" fill="#eff6ff" stroke="#1e293b" stroke-width="2.3"/>
+      <rect x="140" y="160" width="15" height="15" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+      <line x1="88" y1="169" x2="88" y2="181" stroke="#2563eb" stroke-width="2.4"/>
+      <line x1="192" y1="169" x2="192" y2="181" stroke="#2563eb" stroke-width="2.4"/>
+      <circle cx="140" cy="48" r="4.5" fill="#2563eb"/>
+      <text x="152" y="28" font-weight="800" fill="#2563eb">L</text>
+      <text x="152" y="52" font-weight="800" fill="#2563eb">P</text>
+      <text x="34" y="184" font-weight="800">A</text>
+      <text x="242" y="184" font-weight="800">B</text>
+      <text x="128" y="196" font-weight="800" fill="#2563eb">M</text>
+    </svg>`
+  },
+  {
+    id: 3,
+    shortTitle: '3. 角平分線性質',
+    tag: '內心基礎・AAS 全等陷阱',
+    badgeClass: 'badge-in',
+    given: 'P 點在 ∠ABC 的角平分線上，過 P 作 PD ⊥ BA 於 D，PE ⊥ BC 於 E。',
+    prove: 'PD = PE。',
+    hint: '⚠️ 經典陷阱：這題「不能」用 RHS，因為我們還不知道 PD = PE！看看兩個角加上共用斜邊 PB，是哪一個全等性質？',
+    steps: [
+      { text: '在 △PBD 與 △PBE 中，∠PBD = ∠PBE', ans: 'bis', opts: [['bis','BP 為 ∠ABC 的角平分線'], ['perp','垂直定義'], ['common','共用邊'], ['aas','AAS 全等性質']] },
+      { text: '∠PDB = ∠PEB = 90°', ans: 'perp', opts: [['bis','角平分線定義'], ['perp','PD ⊥ BA、PE ⊥ BC（垂直定義）'], ['common','共用邊'], ['given','等腰性質']] },
+      { text: 'PB = PB', ans: 'common', opts: [['given','已知條件'], ['common','共用邊'], ['bis','角平分線定義'], ['rhs','RHS 全等性質']] },
+      { text: '因此 △PBD ≅ △PBE', ans: 'aas', opts: [['sas','SAS 全等性質'], ['asa','ASA 全等性質'], ['aas','AAS 全等性質'], ['rhs','RHS 全等性質']] },
+      { text: '故 PD = PE', ans: 'corr', opts: [['corr','全等三角形對應邊相等'], ['perp','垂直定義'], ['bis','角平分線定義']] }
+    ],
+    modelAnswer: `<strong>證明：</strong><br>
+      在 △PBD 與 △PBE 中，<br>
+      ∵ P 在 ∠ABC 的角平分線上，∴ ∠PBD = ∠PBE<br>
+      ∵ PD ⊥ BA、PE ⊥ BC，∴ ∠PDB = ∠PEB = 90°<br>
+      又 PB = PB（共用邊）<br>
+      ∴ △PBD ≅ △PBE（AAS 全等性質）<br>
+      故 PD = PE（全等三角形對應邊相等）。`,
+    rubric: [
+      '寫出 ∠PBD = ∠PBE（角平分線定義）',
+      '寫出 ∠PDB = ∠PEB = 90°（垂直定義）與 PB = PB（共用邊）',
+      '正確寫出「AAS 全等性質」（寫成 ASA 或 RHS 都會被扣分！）',
+      '由對應邊相等得出 PD = PE'
+    ],
+    caption: '內心到三邊等距，就是靠這個「角平分線性質」證出來的！',
+    svg: `<svg viewBox="0 0 280 230" width="255" height="210">
+      <line x1="35" y1="180" x2="245" y2="180" stroke="#1e293b" stroke-width="2.4"/>
+      <line x1="35" y1="180" x2="215" y2="35" stroke="#1e293b" stroke-width="2.4"/>
+      <line x1="35" y1="180" x2="235" y2="105" stroke="#ea580c" stroke-width="2" stroke-dasharray="6,4"/>
+      <line x1="175" y1="127" x2="175" y2="180" stroke="#ea580c" stroke-width="2.3"/>
+      <line x1="175" y1="127" x2="142" y2="94" stroke="#ea580c" stroke-width="2.3"/>
+      <rect x="163" y="168" width="12" height="12" fill="none" stroke="#ea580c" stroke-width="1.6"/>
+      <circle cx="175" cy="127" r="4.5" fill="#ea580c"/>
+      <text x="20" y="186" font-weight="800">B</text>
+      <text x="220" y="34" font-weight="800">A</text>
+      <text x="250" y="186" font-weight="800">C</text>
+      <text x="130" y="88" font-weight="800" fill="#ea580c">D</text>
+      <text x="175" y="198" text-anchor="middle" font-weight="800" fill="#ea580c">E</text>
+      <text x="186" y="125" font-weight="800" fill="#ea580c">P</text>
+    </svg>`
+  },
+  {
+    id: 4,
+    shortTitle: '4. 正方形垂直全等',
+    tag: '段考／會考熱門・二階段證明',
+    badgeClass: 'badge-gold',
+    given: '正方形 ABCD 中，E 在 BC 上，F 在 CD 上，且 BE = CF，AE 與 BF 相交於 P 點。',
+    prove: '(1) △ABE ≅ △BCF；(2) AE ⊥ BF。',
+    hint: '先證第一小題全等（用正方形四邊等長、四內角 90°），接著把「對應角相等」代換進直角三角形兩銳角互餘！',
+    steps: [
+      { text: '在 △ABE 與 △BCF 中，AB = BC', ans: 'sq_side', opts: [['sq_side','正方形四邊等長'], ['given','已知條件'], ['common','共用邊'], ['sas','SAS 全等性質']] },
+      { text: '∠ABE = ∠BCF = 90°', ans: 'sq_ang', opts: [['sq_side','正方形四邊等長'], ['sq_ang','正方形四內角皆為 90°'], ['common','對頂角相等'], ['given','角平分線定義']] },
+      { text: 'BE = CF', ans: 'given', opts: [['given','已知條件'], ['common','共用邊'], ['sq_side','正方形性質'], ['corr','對應邊相等']] },
+      { text: '故 △ABE ≅ △BCF（第 1 小題得證）', ans: 'sas', opts: [['sss','SSS 全等性質'], ['sas','SAS 全等性質'], ['asa','ASA 全等性質'], ['rhs','RHS 全等性質']] },
+      { text: '因此 ∠BAE = ∠CBF', ans: 'corr', opts: [['corr','全等三角形對應角相等'], ['sq_ang','正方形內角 90°'], ['comp','內錯角相等']] },
+      { text: '因 ∠BAE + ∠AEB = 90°，代換得 ∠CBF + ∠AEB = 90°，故 ∠BPE = 90°，即 AE ⊥ BF', ans: 'comp', opts: [['comp','直角三角形兩銳角互餘與等量代換'], ['corr','對應邊相等'], ['sss','SSS 全等性質']] }
+    ],
+    modelAnswer: `<strong>證明：</strong><br>
+      (1) 在 △ABE 與 △BCF 中，<br>
+      　∵ ABCD 為正方形，∴ AB = BC，∠ABE = ∠BCF = 90°<br>
+      　又 BE = CF（已知）<br>
+      　∴ △ABE ≅ △BCF（SAS 全等性質）。<br>
+      (2) 由 (1) 全等得 ∠BAE = ∠CBF（對應角相等）。<br>
+      　在直角 △ABE 中，∠BAE + ∠AEB = 90°，<br>
+      　將 ∠BAE 代換為 ∠CBF，得 ∠CBF + ∠AEB = 90°。<br>
+      　故在 △PBE 中，∠BPE = 180° − 90° = 90°，即 AE ⊥ BF。`,
+    rubric: [
+      '利用正方形性質寫出 AB = BC 與 ∠ABE = ∠BCF = 90°',
+      '搭配已知 BE = CF，正確證明 △ABE ≅ △BCF（SAS）',
+      '從全等寫出關鍵對應角相等：∠BAE = ∠CBF',
+      '利用互餘與等量代換說明 ∠BPE = 90°，得出 AE ⊥ BF'
+    ],
+    caption: '會考超愛的「全等 → 倒角 → 證垂直」兩階段模板！',
+    svg: `<svg viewBox="0 0 260 225" width="245" height="210">
+      <rect x="45" y="25" width="165" height="165" fill="#fefce8" stroke="#1e293b" stroke-width="2.4"/>
+      <line x1="45" y1="25" x2="105" y2="190" stroke="#7c3aed" stroke-width="2.4"/>
+      <line x1="45" y1="190" x2="210" y2="130" stroke="#ea580c" stroke-width="2.4"/>
+      <circle cx="96" cy="171" r="4" fill="#dc2626"/>
+      <text x="33" y="28" font-weight="800">A</text>
+      <text x="33" y="200" font-weight="800">B</text>
+      <text x="216" y="200" font-weight="800">C</text>
+      <text x="216" y="28" font-weight="800">D</text>
+      <text x="105" y="208" text-anchor="middle" font-weight="800" fill="#7c3aed">E</text>
+      <text x="220" y="135" font-weight="800" fill="#ea580c">F</text>
+      <text x="90" y="156" font-weight="800" fill="#dc2626">P</text>
+    </svg>`
+  },
+  {
+    id: 5,
+    shortTitle: '5. 內心角度公式',
+    tag: '三心整合・代數設角證明',
+    badgeClass: 'badge-in',
+    given: 'I 點為 △ABC 的內心。',
+    prove: '∠BIC = 90° + ½∠A。',
+    hint: '遇到內心要證角度關係，第一招就是「設 ∠IBC = x、∠ICB = y」，再用大三角形 △ABC 與小三角形 △IBC 的內角和 180° 串起來！',
+    steps: [
+      { text: '設 ∠IBC = x、∠ICB = y，則 ∠B = 2x、∠C = 2y', ans: 'in_def', opts: [['in_def','內心是三內角平分線交點'], ['out_def','外心是中垂線交點'], ['sum180','三角形內角和 180°']] },
+      { text: '在 △ABC 中，∠A + 2x + 2y = 180°', ans: 'sum180', opts: [['in_def','角平分線定義'], ['sum180','三角形內角和為 180°'], ['sub','等量代換']] },
+      { text: '移項並同除以 2，得 x + y = 90° − ½∠A', ans: 'alg', opts: [['alg','等量公理（移項與除法）'], ['in_def','內心定義'], ['sas','SAS 全等性質']] },
+      { text: '在 △IBC 中，∠BIC = 180° − (x + y)', ans: 'sum180', opts: [['sum180','三角形內角和為 180°'], ['alg','等量公理'], ['in_def','角平分線定義']] },
+      { text: '代入得 ∠BIC = 180° − (90° − ½∠A) = 90° + ½∠A', ans: 'sub', opts: [['sub','等量代換並去括號整理'], ['in_def','內心定義'], ['corr','對應角相等']] }
+    ],
+    modelAnswer: `<strong>證明：</strong><br>
+      ∵ I 為 △ABC 的內心，即 BI、CI 分別平分 ∠B 與 ∠C。<br>
+      設 ∠IBC = x、∠ICB = y，則 ∠B = 2x、∠C = 2y。<br>
+      在 △ABC 中，∠A + 2x + 2y = 180°<br>
+      ⇒ 2(x + y) = 180° − ∠A<br>
+      ⇒ x + y = 90° − ½∠A。<br>
+      在 △IBC 中，∠BIC = 180° − (x + y)<br>
+      = 180° − (90° − ½∠A) = 90° + ½∠A，得證。`,
+    rubric: [
+      '說明內心為角平分線交點，並設 ∠IBC = x、∠ICB = y（或 ½∠B、½∠C）',
+      '利用 △ABC 內角和列出 ∠A + 2x + 2y = 180°',
+      '正確推導出 x + y = 90° − ½∠A',
+      '代入 △IBC 內角和 180° − (x + y) 並正確變號整理出 90° + ½∠A'
+    ],
+    caption: '會證這個公式，以後永遠不會忘記是「90° + ½∠A」！',
+    svg: `<svg viewBox="0 0 260 205" width="245" height="195">
+      <polygon points="130,26 42,170 218,170" fill="#fff7ed" stroke="#1e293b" stroke-width="2.3"/>
+      <line x1="42" y1="170" x2="130" y2="122" stroke="#ea580c" stroke-width="2.2"/>
+      <line x1="218" y1="170" x2="130" y2="122" stroke="#ea580c" stroke-width="2.2"/>
+      <circle cx="130" cy="122" r="4.5" fill="#ea580c"/>
+      <text x="130" y="18" text-anchor="middle" font-weight="800">A</text>
+      <text x="28" y="176" font-weight="800">B</text>
+      <text x="224" y="176" font-weight="800">C</text>
+      <text x="130" y="112" text-anchor="middle" font-weight="800" fill="#ea580c">I</text>
+      <text x="78" y="164" font-size="13" font-weight="800" fill="#ea580c">x</text>
+      <text x="176" y="164" font-size="13" font-weight="800" fill="#ea580c">y</text>
+    </svg>`
+  },
+  {
+    id: 6,
+    shortTitle: '6. 代數奇偶證明',
+    tag: '會考必考・代數推理',
+    badgeClass: 'badge-cent',
+    given: '已知 a 為奇數、b 為偶數。',
+    prove: 'a² + b 必為奇數。',
+    hint: '⚠️ 絕對不能設同一個未知數 k（否則就限定了 a 和 b 的關係）！要分開設 a = 2m + 1、b = 2n，且一定要寫「m、n 為整數」！',
+    steps: [
+      { text: '設 a = 2m + 1，b = 2n（其中 m、n 皆為整數）', ans: 'def', opts: [['def','奇數與偶數的代數表示法'], ['exp','乘法公式展開'], ['fac','提出公因數 2']] },
+      { text: 'a² + b = (2m + 1)² + 2n', ans: 'sub', opts: [['def','奇偶數定義'], ['sub','代入原式'], ['fac','提出公因數 2']] },
+      { text: '= 4m² + 4m + 1 + 2n', ans: 'exp', opts: [['exp','和的平方公式展開'], ['fac','提出公因數 2'], ['sub','代入原式']] },
+      { text: '= 2(2m² + 2m + n) + 1', ans: 'fac', opts: [['exp','展開乘法公式'], ['fac','將偶數項提出公因數 2'], ['odd','奇數定義得證']] },
+      { text: '∵ m、n 為整數，∴ 2m² + 2m + n 必為整數，故 a² + b 必為奇數', ans: 'odd', opts: [['odd','符合「2×整數 + 1」的奇數定義'], ['exp','乘法公式'], ['sub','代入原式']] }
+    ],
+    modelAnswer: `<strong>證明：</strong><br>
+      設 a = 2m + 1，b = 2n（其中 m、n 皆為整數）。<br>
+      則 a² + b = (2m + 1)² + 2n<br>
+      = 4m² + 4m + 1 + 2n<br>
+      = 2(2m² + 2m + n) + 1。<br>
+      ∵ m、n 皆為整數，∴ 2m² + 2m + n 亦為整數，<br>
+      故 a² + b 必為奇數。`,
+    rubric: [
+      '用兩個不同字母設 a = 2m + 1、b = 2n，並寫明「m、n 為整數」',
+      '正確展開 (2m + 1)² = 4m² + 4m + 1（沒有漏掉中間項 4m！）',
+      '整理成 2(2m² + 2m + n) + 1 的形式',
+      '最後補上一句「因為 2m² + 2m + n 為整數，所以為奇數」'
+    ],
+    caption: '⚠️ 會考代數證明 3 大扣分雷：代數字舉例、忘記寫「為整數」、兩數誤設同一個未知數！',
+    svg: `<svg viewBox="0 0 260 190" width="245" height="180">
+      <rect x="16" y="18" width="228" height="154" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+      <text x="130" y="54" text-anchor="middle" font-size="16" font-weight="800" fill="#065f46">代數證明黃金公式</text>
+      <text x="130" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">奇數 a = 2m + 1</text>
+      <text x="130" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">偶數 b = 2n</text>
+      <text x="130" y="148" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">（m, n 皆為整數，不可漏寫！）</text>
+    </svg>`
+  }
+];
+
+const PROOF_STORAGE_KEY = 'math9_ch3_proof_v1';
+let proofProgress = {}; // { [id]: { done: bool, draft: string, checks: number[] } }
+try {
+  proofProgress = JSON.parse(localStorage.getItem(PROOF_STORAGE_KEY) || '{}');
+} catch { proofProgress = {}; }
+
+function saveProofProgress() {
+  try { localStorage.setItem(PROOF_STORAGE_KEY, JSON.stringify(proofProgress)); } catch {}
+}
+
+let currentProofIdx = 0;
+let currentProofMode = 'fill';
+
+function updateProofHeaderCount() {
+  let cnt = 0;
+  PROOFS.forEach(p => { if (proofProgress[p.id] && proofProgress[p.id].done) cnt++; });
+  const el = document.getElementById('hdr-proof-done');
+  if (el) el.textContent = cnt;
+}
+
+function setProofMode(mode) {
+  currentProofMode = mode;
+  document.getElementById('mode-btn-fill').classList.toggle('active', mode === 'fill');
+  document.getElementById('mode-btn-write').classList.toggle('active', mode === 'write');
+  document.getElementById('proof-mode-fill').style.display = mode === 'fill' ? 'block' : 'none';
+  document.getElementById('proof-mode-write').style.display = mode === 'write' ? 'block' : 'none';
+}
+
+function renderProofTrainer() {
+  updateProofHeaderCount();
+  const p = PROOFS[currentProofIdx];
+  const rec = proofProgress[p.id] || { done: false, draft: '', checks: [] };
+
+  // Nav pills
+  const pillsEl = document.getElementById('proof-nav-pills');
+  pillsEl.innerHTML = '';
+  PROOFS.forEach((item, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'proof-pill';
+    btn.textContent = item.shortTitle;
+    if (idx === currentProofIdx) btn.classList.add('active');
+    if (proofProgress[item.id] && proofProgress[item.id].done) btn.classList.add('done');
+    btn.addEventListener('click', () => {
+      currentProofIdx = idx;
+      renderProofTrainer();
+    });
+    pillsEl.appendChild(btn);
+  });
+
+  // Meta & Problem
+  document.getElementById('proof-meta').innerHTML = `
+    <span class="badge ${p.badgeClass}">非選第 ${p.id} 題・${p.tag}</span>
+    ${rec.done ? '<span class="badge" style="background:#d1fae5; color:#065f46;">✓ 已完成</span>' : ''}
+  `;
+  document.getElementById('proof-problem-box').innerHTML = `
+    <div><strong>已知：</strong>${p.given}</div>
+    <div style="margin-top:4px;"><strong>求證：</strong><span style="color:#5b21b6; font-weight:800;">${p.prove}</span></div>
+  `;
+
+  // Diagram
+  document.getElementById('proof-diagram-box').innerHTML = `
+    ${p.svg}
+    <small style="color:var(--text-muted); margin-top:8px; text-align:center;">${p.caption}</small>
+  `;
+
+  // Mode 1: Fill-in steps
+  const builderEl = document.getElementById('proof-builder');
+  builderEl.innerHTML = '';
+  p.steps.forEach((st, idx) => {
+    const row = document.createElement('div');
+    row.className = 'proof-step';
+    row.dataset.ans = st.ans;
+    const optsHtml = st.opts.map(([val, lbl]) => `<option value="${val}">${lbl}</option>`).join('');
+    row.innerHTML = `
+      <span><strong>步驟 ${idx + 1}：</strong>${st.text}</span>
+      <select class="proof-select">
+        <option value="">-- 選理由 --</option>
+        ${optsHtml}
+      </select>
+    `;
+    builderEl.appendChild(row);
+  });
+  document.getElementById('proof-feedback').textContent = '';
+  const hintBox = document.getElementById('proof-hint-box');
+  hintBox.classList.remove('show');
+  hintBox.innerHTML = `<strong>💡 解題切入提示：</strong>${p.hint}`;
+
+  // Mode 2: Freehand write + Self-eval
+  const ta = document.getElementById('proof-textarea');
+  ta.value = rec.draft || '';
+  document.getElementById('model-answer-content').innerHTML = p.modelAnswer;
+  document.getElementById('self-eval-box').classList.remove('show');
+
+  const checksEl = document.getElementById('self-eval-checks');
+  checksEl.innerHTML = '';
+  p.rubric.forEach((rText, idx) => {
+    const lbl = document.createElement('label');
+    lbl.className = 'check-item';
+    const checked = (rec.checks || []).includes(idx) ? 'checked' : '';
+    lbl.innerHTML = `<input type="checkbox" data-cidx="${idx}" ${checked}><span>${rText}</span>`;
+    checksEl.appendChild(lbl);
+  });
+  updateCapGradeBanner();
+
+  document.getElementById('proof-progress-text').textContent = `非選題 ${currentProofIdx + 1} / ${PROOFS.length}`;
+  document.getElementById('btn-proof-prev').disabled = currentProofIdx === 0;
+  document.getElementById('btn-proof-next').disabled = currentProofIdx === PROOFS.length - 1;
+}
+
+function updateCapGradeBanner() {
+  const p = PROOFS[currentProofIdx];
+  const checkedBoxes = Array.from(document.querySelectorAll('#self-eval-checks input:checked')).map(cb => Number(cb.dataset.cidx));
+  const total = p.rubric.length;
+  const n = checkedBoxes.length;
+  const banner = document.getElementById('cap-grade-banner');
+
+  if (!proofProgress[p.id]) proofProgress[p.id] = { done: false, draft: '', checks: [] };
+  proofProgress[p.id].checks = checkedBoxes;
+
+  if (n === 0) {
+    banner.style.background = '#f1f5f9'; banner.style.color = '#475569';
+    banner.textContent = '請勾選上方你寫到的得分點，系統會換算預估會考級分（0～3 分）！';
+  } else if (n === total) {
+    banner.style.background = '#d1fae5'; banner.style.color = '#065f46';
+    banner.textContent = `🏆 預估會考非選：3 分（滿分！）—— 所有 ${total} 個關鍵得分點都寫到了，太強了！`;
+    proofProgress[p.id].done = true;
+    saveProofProgress();
+    updateProofHeaderCount();
+    document.querySelectorAll('.proof-pill')[currentProofIdx]?.classList.add('done');
+  } else if (n >= total - 1) {
+    banner.style.background = '#dbeafe'; banner.style.color = '#1e40af';
+    banner.textContent = `👍 預估會考非選：2 分（達成 ${n}/${total} 項）—— 差一點就滿分了，把沒勾到的那項補進你的答案裡試試看！`;
+  } else {
+    banner.style.background = '#fef3c7'; banner.style.color = '#92400e';
+    banner.textContent = `📝 預估會考非選：1 分（達成 ${n}/${total} 項）—— 方向有了！參考上方滿分範本再補齊理由喔！`;
+  }
+  saveProofProgress();
+}
+
+document.getElementById('self-eval-checks').addEventListener('change', updateCapGradeBanner);
+
+document.getElementById('proof-textarea').addEventListener('input', e => {
+  const p = PROOFS[currentProofIdx];
+  if (!proofProgress[p.id]) proofProgress[p.id] = { done: false, draft: '', checks: [] };
+  proofProgress[p.id].draft = e.target.value;
+  saveProofProgress();
+});
+
+document.getElementById('sym-toolbar').addEventListener('click', e => {
+  if (!e.target.classList.contains('sym-btn')) return;
+  const ta = document.getElementById('proof-textarea');
+  const sym = e.target.dataset.sym;
+  const s = ta.selectionStart, end = ta.selectionEnd;
+  ta.value = ta.value.slice(0, s) + sym + ta.value.slice(end);
+  ta.focus();
+  ta.selectionStart = ta.selectionEnd = s + sym.length;
+  ta.dispatchEvent(new Event('input'));
+});
+
+document.getElementById('btn-open-eval').addEventListener('click', () => {
+  document.getElementById('self-eval-box').classList.add('show');
+  updateCapGradeBanner();
+});
+
+document.getElementById('btn-clear-write').addEventListener('click', () => {
+  const ta = document.getElementById('proof-textarea');
+  ta.value = '';
+  ta.dispatchEvent(new Event('input'));
+});
+
+document.getElementById('btn-proof-hint').addEventListener('click', () => {
+  document.getElementById('proof-hint-box').classList.toggle('show');
+});
+
 document.getElementById('btn-check-proof').addEventListener('click', () => {
   const steps = document.querySelectorAll('#proof-builder .proof-step');
   let okCount = 0;
@@ -1084,12 +1670,18 @@ document.getElementById('btn-check-proof').addEventListener('click', () => {
     }
   });
   const fb = document.getElementById('proof-feedback');
+  const p = PROOFS[currentProofIdx];
   if (okCount === steps.length) {
     fb.style.color = '#059669';
-    fb.textContent = '🎉 全部答對！這就是滿分的標準幾何證明寫法！';
+    fb.textContent = '🎉 全部答對！邏輯超嚴謹！建議接著點「模式二：模擬手寫」自己寫一遍試試看！';
+    if (!proofProgress[p.id]) proofProgress[p.id] = { done: true, draft: '', checks: [] };
+    proofProgress[p.id].done = true;
+    saveProofProgress();
+    updateProofHeaderCount();
+    document.querySelectorAll('.proof-pill')[currentProofIdx]?.classList.add('done');
   } else {
     fb.style.color = '#dc2626';
-    fb.textContent = `答對 ${okCount} / ${steps.length} 步，紅框處再想一下喔！`;
+    fb.textContent = `答對 ${okCount} / ${steps.length} 步，紅框處再想一下喔！（也可以點「看解題切入提示」）`;
   }
 });
 
@@ -1100,6 +1692,15 @@ document.getElementById('btn-reset-proof').addEventListener('click', () => {
   });
   document.getElementById('proof-feedback').textContent = '';
 });
+
+document.getElementById('btn-proof-prev').addEventListener('click', () => {
+  if (currentProofIdx > 0) { currentProofIdx--; renderProofTrainer(); }
+});
+document.getElementById('btn-proof-next').addEventListener('click', () => {
+  if (currentProofIdx < PROOFS.length - 1) { currentProofIdx++; renderProofTrainer(); }
+});
+
+renderProofTrainer();
 
 /* =========================================================
    3. GEOMETRY HELPERS & INTERACTIVE CANVASES
